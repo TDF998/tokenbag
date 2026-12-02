@@ -1,0 +1,127 @@
+{
+  "currency": "CNY",
+  "symbol": "¥",
+  "fx": 7.1,
+  "updated": "2026-12-02",
+  "plans": {
+    "free": 0,
+    "pro": 99,
+    "team": 399
+  },
+  "calc": {
+    "ref": "deepseek-v4-flash",
+    "blended": 5
+  },
+  "modelCount": 9,
+  "planFeatures": {
+    "free": [
+      "全部 9 个模型",
+      "3 个 API 密钥",
+      "7 天日志保留",
+      "基础用量看板",
+      "社区支持"
+    ],
+    "pro": [
+      "全部模型 + 优先通道",
+      "20 个密钥 · 3 个席位",
+      "90 天日志保留",
+      "预算告警与成本分摊",
+      "工单 24h 响应"
+    ],
+    "team": [
+      "专属节点与独立带宽",
+      "不限密钥与席位",
+      "12 个月日志 · 审计 · SSO",
+      "私有化部署与 SLA",
+      "专属客户成功"
+    ]
+  },
+  "planQuota": {
+    "free": "100 万 tokens / 月",
+    "pro": "3000 万 tokens / 月",
+    "team": "1.5 亿 tokens / 月"
+  },
+  "models": [
+    {
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "vendor": "DeepSeek",
+      "ctx": "1M",
+      "input": 9,
+      "output": 27,
+      "cache": 96
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "vendor": "Moonshot",
+      "ctx": "1M",
+      "input": 14,
+      "output": 70,
+      "cache": 90
+    },
+    {
+      "id": "glm-5.3-flashx",
+      "name": "GLM-5.3-FlashX",
+      "vendor": "Z.ai",
+      "ctx": "1M",
+      "input": 2,
+      "output": 7,
+      "cache": 72
+    },
+    {
+      "id": "qwen3.8-omni-flash",
+      "name": "Qwen3.8 Omni Flash",
+      "vendor": "Alibaba",
+      "ctx": "1M",
+      "input": 0.8,
+      "output": 2.7,
+      "cache": 88
+    },
+    {
+      "id": "deepseek-v4-flash",
+      "name": "DeepSeek V4 Flash",
+      "vendor": "DeepSeek",
+      "ctx": "1M",
+      "input": 2,
+      "output": 8,
+      "cache": 98
+    },
+    {
+      "id": "minimax-m3",
+      "name": "MiniMax M3",
+      "vendor": "MiniMax",
+      "ctx": "512K",
+      "input": 4.2,
+      "output": 16.8,
+      "cache": 80
+    },
+    {
+      "id": "hy4-preview",
+      "name": "Hy4 preview",
+      "vendor": "Tencent",
+      "ctx": "1M",
+      "input": 6,
+      "output": 18,
+      "cache": 95
+    },
+    {
+      "id": "doubao-seed-2-0-lite",
+      "name": "Doubao Seed 2.0 Lite",
+      "vendor": "ByteDance",
+      "ctx": "256K",
+      "input": 0.6,
+      "output": 3.6,
+      "cache": null
+    },
+    {
+      "id": "jev-1.14",
+      "name": "Jev 1.14",
+      "vendor": "TypeSafe",
+      "ctx": "32K",
+      "input": 0.294,
+      "output": 0,
+      "cache": null
+    }
+  ]
+}
