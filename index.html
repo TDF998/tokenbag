@@ -871,14 +871,25 @@
             <!-- 4. 边车模式 -->
             <div class="mode-card">
               <div class="card-header">
-                <span class="emoji-badge"><i class="fa-solid fa-box"></i></span>
+                <span class="emoji-badge">
+                  <!-- 线条风容器（Pod/Container）：纯描边，按 FA 图标实测反推 →
+                       1.28em（父级 1.6rem ≈ 33px 盒，图形占 76% ≈ 25px，与其他图标同高）
+                       stroke-width 2.0 → 实渲染约 2.7px，略重于 sliders/fingerprint（≈2.6px）以抵消小图形视觉偏轻 -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                       style="display:block;width:1.28em;height:1.28em;">
+                    <path d="M12 2.9 20.4 7.5v9L12 21.1 3.6 16.5v-9z"/>
+                    <path d="M3.6 7.5 12 12.1l8.4-4.6"/>
+                    <path d="M12 12.1v9"/>
+                  </svg>
+                </span>
                 <h4>边车模式</h4>
               </div>
               <div class="mode-desc">
                 TokenBag以轻量级Sidecar容器形态与应用Pod一对一部署，所有模型调用经由localhost转发。请求流量完全不出企业自有VPC，数据平面实现彻底的私有化隔离。
               </div>
               <div class="mode-meta">
-                <i class="fas fa-cube"></i> <span>Sidecar · VPC内闭环</span>
+                <i class="fas fa-lock"></i> <span>Sidecar · VPC内闭环</span>
               </div>
             </div>
             
