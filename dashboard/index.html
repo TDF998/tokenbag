@@ -21,5 +21,34 @@
   </head>
   <body>
     <div id="app"></div>
+    <!-- 版本自愈（2026-12-04）：index.html 常被 CDN / 浏览器缓存（max-age=14400），
+         而 assets 里的分包名带哈希、每次构建都会换名。结果就是「代码改了、线上还是旧版」。
+         这里拉一次 no-store 的 version.json，与本文档实际引用的入口分包比对，不一致就强制重载一次
+         （用 sessionStorage 记住「已尝试过哪个版本」，避免死循环）。 -->
+    <script>
+      ;(function () {
+        try {
+          var f = window.fetch
+          if (!f) return
+          var KEY = '__dash_ver_tried__'
+          var tried = ''
+          try { tried = sessionStorage.getItem(KEY) || '' } catch (e) {}
+          f('./version.json?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null })
+            .then(function (v) {
+              if (!v || !v.js) return
+              var s = document.querySelector('script[type="module"][src]')
+              var src = s ? String(s.getAttribute('src') || '') : ''
+              var cur = src.split('/').pop().split('?')[0]
+              // 只对构建产物（index-xxxx.js）生效，dev 的 /src/main.js 不参与
+              if (cur.indexOf('index-') !== 0) return
+              if (cur === v.js || tried === v.js) return
+              try { sessionStorage.setItem(KEY, v.js) } catch (e) {}
+              location.replace(location.pathname + '?v=' + Date.now())
+            })
+            .catch(function () {})
+        } catch (e) {}
+      })()
+    </script>
   </body>
 </html>
